@@ -5,3 +5,16 @@
  Template:     twentytwentyfive
  Version:      1.0.0
 */
+
+/* Custom portfolio accent styling */
+body {
+    border-top: 6px solid #0073aa;
+}
+
+.server-info-banner {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border-left: 5px solid #38bdf8 !important;
+    border-radius: 6px;
+    font-family: monospace;
+}
