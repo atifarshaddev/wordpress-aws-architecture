@@ -1,0 +1,44 @@
+name: Deploy Child Theme to AWS
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package child theme
+        run: |
+          cd wp-content/themes
+          zip -r ../../twentytwentyfive-child.zip twentytwentyfive-child
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::116307286641:role/github-actions-wp-deploy-role
+          aws-region: us-east-1
+
+      - name: Upload theme artifact to private S3 bucket
+        run: |
+          aws s3 cp twentytwentyfive-child.zip s3://YOUR_ARTIFACTS_BUCKET_NAME/deployments/twentytwentyfive-child.zip
+
+      - name: Deploy to EC2 instances via AWS SSM
+        run: |
+          aws ssm send-command \
+            --document-name "AWS-RunShellScript" \
+            --targets "Key=tag:Role,Values=wp-web" \
+            --parameters 'commands=[
+              "aws s3 cp s3://atif-wp-aws-artifacts-2026/deployments/twentytwentyfive-child.zip /tmp/twentytwentyfive-child.zip",
+              "unzip -o /tmp/twentytwentyfive-child.zip -d /var/www/html/wp-content/themes/",
+              "chown -R www-data:www-data /var/www/html/wp-content/themes/twentytwentyfive-child",
+              "rm -f /tmp/twentytwentyfive-child.zip"
+            ]'
