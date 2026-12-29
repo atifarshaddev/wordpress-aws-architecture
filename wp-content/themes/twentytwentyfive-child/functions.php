@@ -9,7 +9,7 @@ add_shortcode( 'server_info', function() {
     $hostname = esc_html( gethostname() );
     $server_ip = isset( $_SERVER['SERVER_ADDR'] ) ? esc_html( $_SERVER['SERVER_ADDR'] ) : 'Local';
     return "<div style='padding:12px; background:#f4f6f8; border-left:4px solid #0073aa; margin:16px 0;'>
-                <strong>Served by Instance:</strong> {$hostname} ({$server_ip})
+                <strong>Auto-Deployed Instance:</strong> {$hostname} ({$server_ip})
             </div>";
 });
 
