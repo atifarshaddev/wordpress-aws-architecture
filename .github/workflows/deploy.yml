@@ -29,7 +29,7 @@ jobs:
 
       - name: Upload theme artifact to private S3 bucket
         run: |
-          aws s3 cp twentytwentyfive-child.zip s3://YOUR_ARTIFACTS_BUCKET_NAME/deployments/twentytwentyfive-child.zip
+          aws s3 cp twentytwentyfive-child.zip s3://atif-wp-aws-artifacts-2026/deployments/twentytwentyfive-child.zip
 
       - name: Deploy to EC2 instances via AWS SSM
         run: |
