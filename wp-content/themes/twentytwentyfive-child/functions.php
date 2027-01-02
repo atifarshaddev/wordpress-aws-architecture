@@ -20,4 +20,3 @@ add_shortcode( 'site_env', function() {
     $wp_ver  = esc_html( get_bloginfo( 'version' ) );
     return "<p><strong>Environment:</strong> WordPress {$wp_ver} | PHP {$php_ver}</p>";
 });
-<?php this_is_broken_php_syntax(
